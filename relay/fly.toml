@@ -1,0 +1,23 @@
+app = "serverking-p2p-relay-u665"
+primary_region = "ams"
+[build]
+  dockerfile = "Dockerfile"
+[env]
+  ENABLE_NAT_UDP = "false"
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+[[services]]
+  protocol = "tcp"
+  internal_port = 6150
+  [[services.ports]]
+    port = 6150
+[mounts]
+  source = "relay_data"
+  destination = "/data"
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
